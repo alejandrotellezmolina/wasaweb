@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wasaweb · Tu web por wasap</title>
+<meta name="claude:search" content="Página de presentación de Wasaweb, un servicio que hace webs para negocios de barrio hablando solo por WhatsApp. Muestra un móvil con una conversación de ejemplo, cómo funciona en cuatro pasos, para qué negocios es, el precio de 29 € al mes, preguntas frecuentes y contacto. Muestra un aviso de web en pruebas al entrar. Estilo de landing page moderna en blanco con verde y coral.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Wasaweb: tu web por wasap. Nos escribes, te hacemos unas preguntas y en menos de 24 horas tu negocio tiene web. 29 € al mes con dominio, alojamiento y cambios por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly neighbourhood service, confident and plain
+   IDEA a WhatsApp conversation that turns into a website
+   PICTURE a phone with the chat playing out, ending in the finished web
+   COLOUR white, deep green bands, bright chat green for actions, coral accent
+   TYPE Archivo 800/900 display + Archivo text
+   LAYOUT laptop: title + phone side by side on a green band; phone: title, phone, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1512);--ink:light-dark(#10201a,#eaf3ee);--mute:light-dark(#566a61,#9db3a8);--deep:light-dark(#0d4b35,#0b2d21);--go:#22c06b;--goInk:#06301c;--coral:light-dark(#ff5f3f,#ff7a5e);--soft:light-dark(#eef7f2,#15211c);--line:light-dark(#d8e7df,#24352d);--card:light-dark(#ffffff,#13201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:17px;font-family:inherit}
+.btn.go{background:var(--go);color:var(--goInk)}
+.btn.go:hover{filter:brightness(1.06)}
+.btn.ghost{border-color:currentColor;background:transparent}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:24px;letter-spacing:-.03em;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.logo b{color:var(--go)}
+.links{display:flex;align-items:center;gap:26px;font-weight:600}
+.links a{text-decoration:none}
+.links a:not(.btn):hover{color:var(--go)}
+.links .btn{min-height:42px;padding:0 18px;font-size:16px}
+@media(max-width:760px){.links a:not(.btn){display:none}}
+</style>
+<style>
+.ribbon{background:var(--coral);color:#fff;text-align:center;font-weight:700;font-size:15px;padding:8px 16px}
+.veil{position:fixed;inset:0;z-index:100;background:rgba(6,20,14,.72);display:grid;place-items:center;padding:20px}
+.veil[hidden]{display:none}
+.notice{background:var(--bg);color:var(--ink);border-radius:26px;max-width:440px;width:100%;padding:32px 28px 28px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.notice .tag{display:inline-block;background:var(--coral);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px;margin-bottom:16px}
+.notice h2{font-size:30px;font-weight:900;margin-bottom:10px}
+.notice p{color:var(--mute);margin:0 0 24px}
+</style>
+<div class="ribbon">Web en pruebas · Wasaweb aún no está disponible</div>
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="ntitle">
+  <div class="notice">
+    <span class="tag">En pruebas</span>
+    <h2 id="ntitle">Aún no estamos disponibles</h2>
+    <p>Estás viendo una versión de prueba de la web de Wasaweb. Todavía no aceptamos encargos, pero muy pronto podrás pedir tu web por wasap.</p>
+    <button class="btn go" id="vclose" type="button">Ver la web igualmente</button>
+  </div>
+</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Wasaweb, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.4 3 15c0 2.6.9 5 2.4 6.9L4 28l6.4-2.1c1.7.8 3.6 1.2 5.6 1.2 7.2 0 13-5.4 13-12S23.2 3 16 3z" fill="#22c06b"/><path d="M10 12h12M10 16h12M10 20h7" stroke="#06301c" stroke-width="2.2" stroke-linecap="round"/></svg><span>wasa<b>web</b></span></a>
+    <nav class="links"><a href="#como">Cómo funciona</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a><a class="btn go" href="#contacto">Escríbenos</a></nav>
+  </div>
+</header>
+
+<main>
+<style>
+.hero{background:var(--deep);color:#f1fff7;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-12%;bottom:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(34,192,107,.28),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(46px,7.4vw,88px);font-weight:900;line-height:.95;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:var(--go)}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);max-width:31em;margin:22px 0 30px;color:#cfe9db}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{color:#f1fff7}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:15px;color:#b8dcc9}
+.trust span::before{content:"✓ ";color:var(--go);font-weight:800}
+.phone{justify-self:center;width:min(340px,100%);background:#0a0f0d;border-radius:44px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 2px #2a3631}
+.screen{background:#ece5dd;border-radius:34px;overflow:hidden;height:600px;display:flex;flex-direction:column}
+.chead{background:#0f5a3f;color:#fff;display:flex;align-items:center;gap:10px;padding:14px 16px 12px}
+.chead .av{width:38px;height:38px;border-radius:50%;background:var(--go);display:grid;place-items:center;font-weight:900;color:var(--goInk)}
+.chead b{display:block;font-size:15px}
+.chead small{font-size:12px;opacity:.8}
+.msgs{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.m{max-width:84%;padding:8px 11px 6px;border-radius:12px;font-size:14px;line-height:1.35;color:#111;box-shadow:0 1px 0 rgba(0,0,0,.08);animation:pop .35s ease both}
+.m.c{align-self:flex-end;background:#d9fdd3;border-top-right-radius:3px}
+.m.w{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.m time{display:block;text-align:right;font-size:10.5px;color:#667;margin-top:2px}
+.m.site{padding:6px;max-width:88%}
+.mini{border-radius:8px;overflow:hidden;border:1px solid #e3e3e3}
+.mini .top{background:#7a3d5c;color:#fff;padding:12px 10px 14px;font-weight:800;font-size:15px;line-height:1.1}
+.mini .top small{display:block;font-weight:500;font-size:11px;opacity:.85;margin-top:3px}
+.mini .row{display:flex;gap:6px;padding:8px 10px;background:#fff}
+.mini .row i{flex:1;height:34px;border-radius:6px;background:#f3e7ee}
+.mini .url{padding:6px 10px;font-size:12px;color:#0f5a3f;font-weight:700;background:#f7f7f7}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes dot{50%{opacity:.25;transform:translateY(-2px)}}
+.sample{font-size:13px;color:#9fc7b3;text-align:center;margin:12px 0 0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.screen{height:520px}}
+</style>
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Tu web,<br><em>por wasap.</em></h1>
+      <p class="lead">Nos escribes, te hacemos unas preguntas y, en menos de 24 horas desde que tenemos tus datos, tu negocio tiene web. Sin reuniones, sin aprender ningún programa. Y cuando quieras cambiar algo, también por wasap.</p>
+      <div class="acts"><a class="btn go" href="#contacto">Quiero mi web</a><a class="btn ghost" href="#como">Cómo funciona</a></div>
+      <div class="trust"><span>29 € al mes, todo incluido</span><span>Lista en menos de 24 h</span><span>Revisada por una persona</span></div>
+    </div>
+    <div>
+      <div class="phone" aria-label="Ejemplo de conversación por WhatsApp con Wasaweb">
+        <div class="screen">
+          <div class="chead"><div class="av">W</div><div><b>Wasaweb</b><small>en línea</small></div></div>
+          <div class="msgs" id="msgs"></div>
+        </div>
+      </div>
+      <p class="sample">Conversación de ejemplo</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec-h{max-width:640px;margin-bottom:40px}
+.sec-h h2{font-size:clamp(34px,4.6vw,52px)}
+.sec-h p{color:var(--mute);font-size:19px;margin:14px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--soft);border-radius:22px;padding:26px 22px 24px;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--go);color:var(--goInk);font-weight:900;font-size:22px;margin-bottom:18px}
+.steps h3{font-size:22px;margin-bottom:8px}
+.steps p{margin:0;color:var(--mute)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="como">
+  <div class="wrap">
+    <div class="sec-h"><h2>Así de fácil</h2><p>Todo pasa en la misma conversación de WhatsApp, desde el primer mensaje hasta los cambios de dentro de un año.</p></div>
+    <ol class="steps">
+      <li><h3>Nos escribes</h3><p>Un «hola, quiero una web» es suficiente. Te contamos precio y plazos al momento.</p></li>
+      <li><h3>Te preguntamos</h3><p>Qué ofreces, tu horario, dónde estás, qué estilo te gusta. Puedes contestar con audios y mandar fotos.</p></li>
+      <li><h3>La ves en menos de 24 h</h3><p>Desde que tenemos toda tu información, en menos de 24 horas te mandamos el enlace de prueba. Pides cambios hasta que te encante.</p></li>
+      <li><h3>Cambios por wasap</h3><p>¿Nuevo horario, una oferta, el menú de Navidad? Nos lo escribes y lo cambiamos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.who{background:var(--soft)}
+.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;font-size:17px}
+.tags span:nth-child(3n+1){border-color:var(--go)}
+.example{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.example b{display:block;font-size:20px}
+.example small{color:var(--mute);font-size:15px}
+.example a.btn{min-height:44px;font-size:16px}
+@media(max-width:860px){.who .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band who">
+  <div class="wrap">
+    <div class="sec-h" style="margin:0"><h2>Para negocios que no tienen tiempo para webs</h2><p>Si ya hablas con tus clientes y proveedores por WhatsApp, ya sabes usar Wasaweb.</p></div>
+    <div>
+      <div class="tags"><span>Bares y restaurantes</span><span>Peluquerías</span><span>Talleres</span><span>Academias</span><span>Fisioterapia</span><span>Tiendas de barrio</span><span>Estética</span><span>Autónomos</span></div>
+      <div class="example"><div><b>La cocina de Alejandro</b><small>Un blog de recetas hecho y actualizado con el mismo sistema.</small></div><a class="btn ghost" href="https://recetas.tellezmolina.com">Verla</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:stretch}
+.price{background:var(--deep);color:#f1fff7;border-radius:28px;padding:clamp(26px,4vw,44px)}
+.price .amt{font-size:clamp(64px,9vw,96px);font-weight:900;letter-spacing:-.05em;line-height:.9}
+.price .amt small{font-size:24px;font-weight:700;letter-spacing:0}
+.price ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:10px;font-size:18px}
+.price li::before{content:"✓";color:var(--go);font-weight:900;margin-right:10px}
+.side{display:grid;gap:16px}
+.box{border:1px solid var(--line);border-radius:22px;padding:22px 24px;background:var(--card)}
+.box h3{font-size:20px;margin-bottom:10px}
+.opt{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.opt:first-of-type{border-top:0}
+.opt b{white-space:nowrap;font-size:20px}
+.opt span{color:var(--mute)}
+.pilot{background:var(--coral);color:#fff;border-color:transparent}
+.pilot h3{font-size:24px}
+.pilot p{margin:0}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="precio">
+  <div class="wrap">
+    <div class="sec-h"><h2>Un precio, sin sorpresas</h2><p>Todo lo que necesita tu negocio en internet, en una cuota al mes.</p></div>
+    <div class="pgrid">
+      <div class="price">
+        <div class="amt">29 €<small> /mes</small></div>
+        <ul><li>Web de hasta 5 páginas, hecha a tu medida</li><li>Tu propio dominio (tunegocio.es)</li><li>Alojamiento rápido y seguro, con candado HTTPS</li><li>Hasta 5 cambios al mes por WhatsApp</li><li>Revisión de una persona antes de publicar</li></ul>
+        <a class="btn go" href="#contacto">Empezar ahora</a>
+      </div>
+      <div class="side">
+        <div class="box"><h3>Alta de la web</h3>
+          <div class="opt"><span>Con permanencia de 12 meses</span><b>99 €</b></div>
+          <div class="opt"><span>Sin permanencia</span><b>290 €</b></div>
+        </div>
+        <div class="box"><h3>Extras</h3><div class="opt"><span>Página nueva, rediseño, reservas o tienda</span><b>desde 60 €</b></div></div>
+        <div class="box pilot"><h3>Primeros 5 negocios: 3 meses gratis</h3><p>A cambio de tu opinión sincera y de dejarnos enseñar tu web.</p></div>
+      </div>
+    </div>
+    <p style="color:var(--mute);font-size:15px;margin:18px 0 0">Precios con IVA no incluido. El dominio está a tu nombre: si un día te vas, te lo llevas junto con tu web.</p>
+  </div>
+</section>
+
+<style>
+.faq{background:var(--soft)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+summary{cursor:pointer;list-style:none;padding:20px 56px 20px 22px;font-weight:700;font-size:19px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:28px;font-weight:500;color:var(--go)}
+details[open] summary::after{content:"−"}
+details p{margin:0;padding:0 22px 20px;color:var(--mute)}
+@media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band faq" id="preguntas">
+  <div class="wrap">
+    <div class="sec-h"><h2>Preguntas frecuentes</h2></div>
+    <div>
+      <details open><summary>¿Tengo que saber de informática?</summary><p>No. Si sabes mandar un wasap, sabes usar Wasaweb. Tú nos cuentas y nosotros hacemos el resto.</p></details>
+      <details><summary>¿Quién hace mi web?</summary><p>La prepara una inteligencia artificial a partir de lo que nos cuentas, y una persona la revisa antes de enseñártela y antes de publicarla.</p></details>
+      <details><summary>¿Qué cuenta como un cambio?</summary><p>Cambiar textos, precios, horarios, fotos o poner una oferta. Una página nueva o un rediseño completo se presupuestan aparte.</p></details>
+      <details><summary>¿Y si me quiero ir?</summary><p>El dominio es tuyo. Si te das de baja, te damos tu web en un archivo y te pasamos el dominio. Con permanencia, al acabar los 12 meses.</p></details>
+      <details><summary>¿Cuánto tarda?</summary><p>Menos de 24 horas desde que tenemos toda tu información. Te mandamos un enlace de prueba para que la revises antes de publicarla.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--deep);color:#f1fff7;text-align:center}
+.contact h2{font-size:clamp(38px,5.4vw,64px);font-weight:900}
+.contact p{color:#cfe9db;font-size:19px;max-width:34em;margin:16px auto 30px}
+.cbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.contact .btn.ghost{color:#f1fff7}
+.pending{display:block;margin-top:14px;font-size:14px;color:#9fc7b3}
+</style>
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <h2>¿Hablamos?</h2>
+    <p>Escríbenos por WhatsApp o por correo y te contamos todo sin compromiso.</p>
+    <div class="cbtns"><a class="btn go" href="#contacto" aria-disabled="true">Escribir por WhatsApp</a><button class="btn ghost" id="mail" type="button">hola@wasaweb.es</button></div>
+    <span class="pending" id="mailmsg">Número de WhatsApp: próximamente</span>
+  </div>
+</section>
+</main>
+
+<style>
+footer{padding:28px 0 36px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+</style>
+<footer><div class="wrap"><span>© 2026 Wasaweb · Hecho en Santa Coloma de Gramenet</span><nav><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></nav></div></footer>
+
+<script>
+{
+const CHAT=[
+ ['c','Hola! Quiero una web para mi peluquería','10:02'],
+ ['w','¡Hola! 😊 Encantados. Te hago unas preguntas rápidas. ¿Cómo se llama el negocio y qué servicios ofreces?','10:02'],
+ ['c','Peluquería Marta. Corte, color, mechas y peinados de novia','10:04'],
+ ['c','🎤 Audio · 0:42','10:04'],
+ ['w','Perfecto. ¿Me mandas el horario y alguna foto del local?','10:05'],
+ ['c','📷 Foto','10:07'],
+ ['w','¡Lista! Aquí tienes tu web de prueba 👇','12:30'],
+ ['site'],
+ ['c','Me encanta!! 😍','12:41']
+];
+const box=document.getElementById('msgs');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=m=>{const d=document.createElement('div');if(m[0]==='site'){d.className='m w site';d.innerHTML='<div class="mini"><div class="top">Peluquería Marta<small>Corte · Color · Novias</small></div><div class="row"><i></i><i></i><i></i></div><div class="url">peluqueria-marta.wasaweb.es</div></div>'}else{d.className='m '+m[0];d.textContent=m[1];const t=document.createElement('time');t.textContent=m[2];d.appendChild(t)}return d};
+function trim(){while(box.scrollHeight>box.clientHeight+2&&box.children.length>1)box.firstElementChild.remove()}
+if(reduce){CHAT.slice(-6).forEach(m=>box.appendChild(el(m)))}
+else{
+  let i=0;
+  const step=()=>{
+    if(i>=CHAT.length){setTimeout(()=>{box.innerHTML='';i=0;step()},4000);return}
+    const m=CHAT[i];
+    if(m[0]!=='c'){const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';box.appendChild(t);trim();setTimeout(()=>{t.remove();box.appendChild(el(m));trim();i++;setTimeout(step,1400)},1100)}
+    else{box.appendChild(el(m));trim();i++;setTimeout(step,1300)}
+  };
+  step();
+}
+const veil=document.getElementById('veil');try{if(sessionStorage.getItem('ww-aviso'))veil.hidden=true}catch(e){}
+document.getElementById('vclose').addEventListener('click',()=>{veil.hidden=true;try{sessionStorage.setItem('ww-aviso','1')}catch(e){}});
+document.getElementById('vclose').focus();
+document.getElementById('mail').addEventListener('click',async()=>{const m=document.getElementById('mailmsg');try{await navigator.clipboard.writeText('hola@wasaweb.es');m.textContent='Correo copiado: hola@wasaweb.es'}catch(e){m.textContent='Escríbenos a hola@wasaweb.es'}});
+}
+</script>
+</body>
+</html>
